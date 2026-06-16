@@ -4,12 +4,13 @@ llama-index-readers-file
 llama-index-embeddings-huggingface
 chromadb
 unstructured[doc,docx,ppt,pptx,pdf,image]
-langchain
 chainlit
 python-dotenv
 fastapi
 uvicorn[standard]
 jinja2
+httpx
+pytest
 unsloth
 transformers==4.56.2
 trl==0.22.2
