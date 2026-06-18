@@ -1,4 +1,4 @@
-"""Pineapple Corp Command Center — unified FastAPI dashboard + Chainlit chatbot.
+"""Pineapple Corp Command Center -- unified FastAPI dashboard + Chainlit chatbot.
 
 Run (single command):
     uvicorn dashboard:app --port 8050
@@ -26,6 +26,10 @@ CHAT_PATH = "/chat"
 app = FastAPI(title="Pineapple Corp Command Center")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
+
+# Register the document ingestion and RAG query endpoints
+from api import router as _api_router  # noqa: E402
+app.include_router(_api_router)
 
 
 # ---------------------------------------------------------------------------
